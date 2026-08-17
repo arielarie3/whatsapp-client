@@ -1,0 +1,48 @@
+<div class="auth-container">
+  <div class="auth-card">
+    
+    <div class="brand-header">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" width="32" height="32"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12c0 1.54.36 2.98 1 4.28L2 22l5.72-1c1.3.64 2.74 1 4.28 1 5.52 0 10-4.48 10-10S17.52 2 12 2zm1 14H11v-2h2v2zm0-4H11V7h2v5z"/></svg>
+      </div>
+      <h2>התחברות למערכת</h2>
+      <p>ברוך שובך! הזן את פרטיך כדי להיכנס</p>
+    </div>
+
+    <div class="error-banner" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
+      <!-- מספר טלפון -->
+      <div class="form-group">
+        <label>מספר טלפון</label>
+        <input type="tel" 
+               formControlName="phoneNumber" 
+               placeholder="0501234567" 
+               [class.is-invalid]="loginForm.get('phoneNumber')?.touched && loginForm.get('phoneNumber')?.invalid">
+        <span class="error-text" *ngIf="loginForm.get('phoneNumber')?.touched && loginForm.get('phoneNumber')?.hasError('required')">שדה חובה</span>
+      </div>
+
+      <!-- סיסמה -->
+      <div class="form-group">
+        <label>סיסמה</label>
+        <input type="password" 
+               formControlName="password" 
+               placeholder="••••••••" 
+               [class.is-invalid]="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+        <span class="error-text" *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.hasError('required')">שדה חובה</span>
+      </div>
+
+      <button type="submit" class="submit-btn" [disabled]="isLoading">
+        {{ isLoading ? 'מתחבר...' : 'התחבר' }}
+      </button>
+    </form>
+
+    <div class="toggle-footer">
+      <span>אין לך חשבון עדיין?</span>
+      <a routerLink="/register" class="toggle-btn">הירשם עכשיו</a>
+    </div>
+
+  </div>
+</div>

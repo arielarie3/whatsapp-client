@@ -1,0 +1,50 @@
+<aside class="sidebar">
+  <header class="sidebar-header">
+    <h2>צ'אטים</h2>
+    <div class="header-actions">
+      <button class="action-btn"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button>
+      <button class="action-btn"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg></button>
+    </div>
+  </header>
+
+  <div class="search-container">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" class="search-icon" width="18" height="18"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+      <input type="text" 
+             placeholder="חפש שיחה או התחל חדשה" 
+             class="search-input"
+             (input)="onSearchInput($event)">
+    </div>
+  </div>
+
+  <div class="filter-pills">
+    <button class="pill" [class.active]="activeFilter === 'הכל'" (click)="filterChanged.emit('הכל')">הכל</button>
+    <button class="pill" [class.active]="activeFilter === 'לא נקראו'" (click)="filterChanged.emit('לא נקראו')">לא נקראו</button>
+    <button class="pill" [class.active]="activeFilter === 'קבוצות'" (click)="filterChanged.emit('קבוצות')">קבוצות</button>
+    <button class="pill" [class.active]="activeFilter === 'מועדפים'" (click)="filterChanged.emit('מועדפים')">מועדפים</button>
+  </div>
+
+  <div class="contacts-list">
+    <div class="contact-card" 
+         *ngFor="let contact of contacts" 
+         [class.active]="contact.id === activeContact?.id"
+         (click)="contactSelected.emit(contact)">
+      
+      <div class="contact-info">
+        <div class="contact-meta">
+          <span class="contact-name">{{ contact.name }}</span>
+          <span class="message-time" [class.highlight]="contact.unreadCount">{{ contact.time }}</span>
+        </div>
+        <div class="contact-bottom-line">
+          <p class="last-message" [class.unread]="contact.unreadCount">{{ contact.lastMessage }}</p>
+          <div class="indicators">
+            <span class="muted-icon" *ngIf="contact.isMuted">
+              <svg viewBox="0 0 24 24" width="14" height="14" class="mute-svg"><path fill="currentColor" d="M3.63 3.63L2.22 5.04 7.18 10H3v4h4l5 5v-5.18l5.17 5.17c-.42.27-.87.49-1.37.62v2.01c1.03-.28 1.96-.8 2.75-1.48l2.42 2.41 1.41-1.41L3.63 3.63zm12.19 12.19L12 12.01V5l5 5c1.6 1.6 1.6 4.19 0 5.81V12c-.5.13-.95.35-1.37.62l1.55 1.55c.78-.68 1.41-1.54 1.76-2.52h2.01c-.43 1.54-1.29 2.91-2.43 3.93l1.43 1.43-1.41 1.41-1.51-1.5z"/></svg>
+            </span>
+            <span class="badge" *ngIf="contact.unreadCount">{{ contact.unreadCount }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</aside>

@@ -1,0 +1,27 @@
+.chat-layout {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background-color: var(--bg-main);
+  direction: rtl;
+  overflow: hidden;
+}
+
+/* 1. רצועת הניווט הימנית */
+app-nav-rail {
+  height: 100%;
+}
+
+/* 2. סרגל הצ'אטים */
+app-sidebar {
+  height: 100%;
+}
+
+/* 3. חלון הצ'אט הראשי - יתרחב למלא את כל היתרה משמאל */
+app-chat-window {
+  flex: 1; /* מורה לאלמנט למלא את כל השטח הנותר בצידו השמאלי של המסך */
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0; /* מונע בעיות גלישה כשיש הודעות ארוכות ב-Flexbox */
+}

@@ -1,0 +1,41 @@
+:root {
+  /* רקע כללי של האפליקציה (אפור בהיר-כחלחל מודרני) */
+  --bg-main: #f1f5f9;           /* Slate 100 */
+  
+  /* עמודת ניווט ימנית (אפור כהה מאוד / פחם) */
+  --nav-rail-bg: #0f172a;       /* Slate 900 */
+  --nav-icon-color: #94a3b8;    /* Slate 400 */
+  --nav-icon-active: #38bdf8;   /* תכלת זוהרת / Sky 400 */
+  
+  /* עמודת רשימת צ'אטים (לבן נקי עם הפרדות עדינות) */
+  --sidebar-bg: #ffffff;
+  --sidebar-border: #e2e8f0;    /* Slate 200 */
+  --text-dark: #0f172a;         /* Slate 900 */
+  --text-muted: #64748b;        /* Slate 500 */
+  
+  /* אזור הצ'אט השמאלי (אפור בהיר מאוד) */
+  --chat-bg: #f8fafc;           /* Slate 50 */
+  --active-blue: #38bdf8;       /* כחול רויאל אקטיבי / Blue 600 */
+  --highlight-lightblue: #e0f2fe; /* תכלת עדינה / Sky 100 */
+  
+  /* בועות הודעה */
+  --msg-sent-bg: #e0f2fe;       /* תכלת עדינה להודעות שלך (Blue 100) */
+  --msg-sent-text: #0f172a;     /* כחול כהה לטקסט הודעות שלך */
+  --msg-received-bg: #ffffff;   /* לבן נקי להודעות שמתקבלות */
+  --msg-received-text: #0f172a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-dark);
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}

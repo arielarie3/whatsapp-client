@@ -1,0 +1,75 @@
+ <!-- register.html -->
+
+<div class="auth-container">
+  <div class="auth-card">
+    
+    <div class="brand-header">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" width="32" height="32"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12c0 1.54.36 2.98 1 4.28L2 22l5.72-1c1.3.64 2.74 1 4.28 1 5.52 0 10-4.48 10-10S17.52 2 12 2zm1 14H11v-2h2v2zm0-4H11V7h2v5z"/></svg>
+      </div>
+      <h2>יצירת חשבון חדש</h2>
+      <p>התחל להתכתב בזמן אמת</p>
+    </div>
+
+    <!-- באנר הצגת שגיאות (כגון מספר טלפון תפוס) -->
+    <div class="error-banner" *ngIf="errorMessage" style="background-color: #f8d7da; color: #721c24; padding: 10px; border-radius: 6px; margin-bottom: 15px; text-align: center;">
+      {{ errorMessage }}
+    </div>
+
+    <!-- באנר הצלחה -->
+    <div class="success-banner" *ngIf="successMessage" style="background-color: #d4edda; color: #155724; padding: 10px; border-radius: 6px; margin-bottom: 15px; text-align: center;">
+      {{ successMessage }}
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-form">
+      <!-- שם תצוגה -->
+      <div class="form-group">
+        <label>שם מלא</label>
+        <input type="text" 
+               formControlName="displayName" 
+               [class.is-invalid]="registerForm.get('displayName')?.touched && registerForm.get('displayName')?.invalid">
+        <span class="error-text" *ngIf="registerForm.get('displayName')?.touched && registerForm.get('displayName')?.hasError('required')">שדה חובה</span>
+        <span class="error-text" *ngIf="registerForm.get('displayName')?.touched && registerForm.get('displayName')?.hasError('minlength')">שם חייב להכיל לפחות 2 תווים</span>
+      </div>
+
+      <!-- מספר טלפון -->
+      <div class="form-group">
+        <label>מספר טלפון</label>
+        <input type="tel" 
+               formControlName="phoneNumber" 
+               [class.is-invalid]="registerForm.get('phoneNumber')?.touched && registerForm.get('phoneNumber')?.invalid">
+        <span class="error-text" *ngIf="registerForm.get('phoneNumber')?.touched && registerForm.get('phoneNumber')?.hasError('required')">שדה חובה</span>
+      </div>
+
+      <!-- סיסמה -->
+      <div class="form-group">
+        <label>סיסמה</label>
+        <input type="password" 
+               formControlName="password" 
+               [class.is-invalid]="registerForm.get('password')?.touched && registerForm.get('password')?.invalid">
+        <span class="error-text" *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.hasError('required')">שדה חובה</span>
+        <span class="error-text" *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.hasError('minlength')">הסיסמה חייבת להכיל לפחות 6 תווים</span>
+      </div>
+
+      <!-- אימות סיסמה -->
+      <div class="form-group">
+        <label>אימות סיסמה</label>
+        <input type="password" 
+               formControlName="confirmPassword" 
+               [class.is-invalid]="registerForm.get('confirmPassword')?.touched && (registerForm.get('confirmPassword')?.invalid || registerForm.hasError('passwordMismatch'))">
+        <span class="error-text" *ngIf="registerForm.get('confirmPassword')?.touched && registerForm.get('confirmPassword')?.hasError('required')">שדה חובה</span>
+        <span class="error-text" *ngIf="registerForm.get('confirmPassword')?.touched && registerForm.hasError('passwordMismatch')">הסיסמאות אינן תואמות</span>
+      </div>
+
+      <button type="submit" class="submit-btn" [disabled]="isLoading">
+        {{ isLoading ? 'יוצר חשבון...' : 'צור חשבון' }}
+      </button>
+    </form>
+
+    <div class="toggle-footer">
+      <span>כבר יש לך חשבון?</span>
+      <a routerLink="/login" class="toggle-btn">התחבר כאן</a>
+    </div>
+
+  </div>
+</div>

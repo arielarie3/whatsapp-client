@@ -1,0 +1,2304 @@
+This file is a merged representation of a subset of the codebase, containing specifically included files and files not matching ignore patterns, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of a subset of the repository's contents that is considered the most important context.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Only files matching these patterns are included: src/app/**, src/environments/**, package.json, angular.json
+- Files matching these patterns are excluded: **/*.spec.ts, node_modules/**, dist/**, .angular/**, package-lock.json
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+angular.json
+package.json
+src/app/app.config.ts
+src/app/app.css
+src/app/app.html
+src/app/app.routes.ts
+src/app/app.ts
+src/app/components/chat/chat.css
+src/app/components/chat/chat.html
+src/app/components/chat/chat.ts
+src/app/components/chat/components/chat-window/chat-window.css
+src/app/components/chat/components/chat-window/chat-window.html
+src/app/components/chat/components/chat-window/chat-window.ts
+src/app/components/chat/components/nav-rail/nav-rail.css
+src/app/components/chat/components/nav-rail/nav-rail.html
+src/app/components/chat/components/nav-rail/nav-rail.ts
+src/app/components/chat/components/sidebar/sidebar.css
+src/app/components/chat/components/sidebar/sidebar.html
+src/app/components/chat/components/sidebar/sidebar.ts
+src/app/components/login/login.css
+src/app/components/login/login.html
+src/app/components/login/login.ts
+src/app/components/register/register.css
+src/app/components/register/register.html
+src/app/components/register/register.ts
+src/app/guards/auth.guard.ts
+src/app/interceptors/jwt.interceptor.ts
+src/app/models/contact.model.ts
+src/app/models/index.ts
+src/app/models/message.model.ts
+src/app/models/user.model.ts
+src/app/services/auth.service.ts
+src/app/services/chat.service.ts
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="angular.json">
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "whatsapp-web": {
+      "projectType": "application",
+      "schematics": {},
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/main.ts",
+            "polyfills": [
+              "zone.js"
+            ],
+            "tsConfig": "tsconfig.app.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              }
+            ],
+            "styles": [
+              "src/styles.css"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "whatsapp-web:build:production"
+            },
+            "development": {
+              "buildTarget": "whatsapp-web:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular/build:extract-i18n"
+        },
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "tsconfig.spec.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              }
+            ],
+            "styles": [
+              "src/styles.css"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
+</file>
+
+<file path="package.json">
+{
+  "name": "whatsapp-web",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test"
+  },
+  "prettier": {
+    "printWidth": 100,
+    "singleQuote": true,
+    "overrides": [
+      {
+        "files": "*.html",
+        "options": {
+          "parser": "angular"
+        }
+      }
+    ]
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/common": "^20.2.0",
+    "@angular/compiler": "^20.2.0",
+    "@angular/core": "^20.2.0",
+    "@angular/forms": "^20.2.0",
+    "@angular/platform-browser": "^20.2.0",
+    "@angular/router": "^20.2.0",
+    "@microsoft/signalr": "^10.0.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0",
+    "zone.js": "~0.15.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^20.2.1",
+    "@angular/cli": "^20.2.1",
+    "@angular/compiler-cli": "^20.2.0",
+    "@types/jasmine": "~5.1.0",
+    "jasmine-core": "~5.9.0",
+    "karma": "~6.4.0",
+    "karma-chrome-launcher": "~3.2.0",
+    "karma-coverage": "~2.2.0",
+    "karma-jasmine": "~5.1.0",
+    "karma-jasmine-html-reporter": "~2.1.0",
+    "typescript": "~5.9.2"
+  }
+}
+</file>
+
+<file path="src/app/app.config.ts">
+// src/app/app.config.ts
+import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
+import { provideRouter } from '@angular/router';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { routes } from './app.routes';
+import { jwtInterceptor } from './interceptors/jwt.interceptor';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideZoneChangeDetection({ eventCoalescing: true }),
+    provideRouter(routes),
+    provideHttpClient(
+      withInterceptors([jwtInterceptor]) // חיבור ה-Interceptor
+    )
+  ]
+};
+</file>
+
+<file path="src/app/app.css">
+
+</file>
+
+<file path="src/app/app.html">
+<router-outlet />
+</file>
+
+<file path="src/app/app.routes.ts">
+// src/app/app.routes.ts
+
+import { Routes } from '@angular/router';
+import { LoginComponent } from './components/login/login';
+import { RegisterComponent } from './components/register/register';
+import { ChatComponent } from './components/chat/chat';
+import { authGuard } from './guards/auth.guard'; 
+
+export const routes: Routes = [
+  { path: '', redirectTo: 'login', pathMatch: 'full' },
+  { path: 'login', component: LoginComponent },
+  { path: 'register', component: RegisterComponent },
+  { path: 'chat', component: ChatComponent, canActivate: [authGuard] }, // <-- הוספת canActivate
+  { path: '**', redirectTo: 'login' }
+];
+</file>
+
+<file path="src/app/app.ts">
+import { Component, signal } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+
+@Component({
+  selector: 'app-root',
+  imports: [RouterOutlet],
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App {
+  protected readonly title = signal('whatsapp-web');
+}
+</file>
+
+<file path="src/app/components/chat/chat.css">
+.chat-layout {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background-color: var(--bg-main);
+  direction: rtl;
+  overflow: hidden;
+}
+
+/* 1. רצועת הניווט הימנית */
+app-nav-rail {
+  height: 100%;
+}
+
+/* 2. סרגל הצ'אטים */
+app-sidebar {
+  height: 100%;
+}
+
+/* 3. חלון הצ'אט הראשי - יתרחב למלא את כל היתרה משמאל */
+app-chat-window {
+  flex: 1; /* מורה לאלמנט למלא את כל השטח הנותר בצידו השמאלי של המסך */
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0; /* מונע בעיות גלישה כשיש הודעות ארוכות ב-Flexbox */
+}
+</file>
+
+<file path="src/app/components/chat/chat.html">
+<!-- src/app/components/chat/chat.html -->
+<div class="chat-layout">
+  
+  <app-nav-rail
+    [currentUser]="currentUser"
+    (logout)="logout()">
+  </app-nav-rail>
+
+  <app-sidebar
+    [contacts]="(chatService.filteredContacts$ | async) || []"
+    [activeContact]="activeContact"
+    [activeFilter]="chatService.activeFilter$ | async"
+    (contactSelected)="selectContact($event)"
+    (searchChanged)="onSearchChange($event)"
+    (filterChanged)="setFilter($event)">
+  </app-sidebar>
+
+  <app-chat-window
+    *ngIf="activeContact; else noChatSelected"
+    [activeContact]="activeContact"
+    (messageSent)="sendMessage($event)"
+    (fileSent)="sendFile($event)">
+  </app-chat-window>
+
+  <ng-template #noChatSelected>
+    <div class="no-chat-placeholder">
+      <h3>WhatsApp Web</h3>
+      <p>בחר איש קשר כדי להתחיל להתכתב בזמן אמת</p>
+    </div>
+  </ng-template>
+
+</div>
+</file>
+
+<file path="src/app/components/chat/chat.ts">
+// src/app/components/chat/chat.ts
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
+import { ChatService } from '../../services/chat.service';
+import { User, Contact } from '../../models'; 
+import { NavRailComponent } from './components/nav-rail/nav-rail';
+import { SidebarComponent } from './components/sidebar/sidebar';
+import { ChatWindowComponent } from './components/chat-window/chat-window';
+
+@Component({
+  selector: 'app-chat',
+  standalone: true,
+  imports: [
+    CommonModule, 
+    NavRailComponent, 
+    SidebarComponent, 
+    ChatWindowComponent
+  ],
+  templateUrl: './chat.html',
+  styleUrl: './chat.css'
+})
+export class ChatComponent implements OnInit, OnDestroy {
+  constructor(
+    public chatService: ChatService,
+    private authService: AuthService,
+    private router: Router
+  ) {}
+
+  get currentUser(): User | null {
+    return this.authService.currentUserValue;
+  }
+
+  get activeContact(): Contact | null {
+    return this.chatService.activeContact;
+  }
+
+  ngOnInit(): void {
+    this.chatService.loadContacts().subscribe({
+      next: () => {
+        this.chatService.startSignalRConnection();
+      },
+      error: () => {
+        this.chatService.startSignalRConnection();
+      }
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.chatService.stopSignalRConnection();
+  }
+    
+  selectContact(contact: Contact): void {
+    this.chatService.selectContact(contact);
+  }
+
+  sendMessage(text: string): void {
+    this.chatService.sendMessage(text);
+  }
+
+  sendFile(file: File): void {
+    this.chatService.sendFile(file);
+  }
+
+  onSearchChange(query: string): void {
+    this.chatService.setSearchQuery(query);
+  }
+
+  setFilter(filter: string): void {
+    this.chatService.setFilter(filter);
+  }
+
+  logout(): void {
+    this.chatService.stopSignalRConnection();
+    this.authService.logout();
+    this.router.navigate(['/login']);
+  }
+}
+</file>
+
+<file path="src/app/components/chat/components/chat-window/chat-window.css">
+.chat-window {
+  flex: 1;
+  background-color: var(--chat-bg);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.chat-header {
+  height: 76px;
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--sidebar-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+}
+
+.active-contact-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.active-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.online-dot {
+  position: absolute;
+  bottom: 1px;
+  left: 1px;
+  width: 10px;
+  height: 10px;
+  background-color: #22c55e;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+}
+
+.active-text h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.status-subtitle {
+  font-size: 12.5px;
+  color: #22c55e;
+  font-weight: 500;
+}
+
+.chat-header-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.chat-action-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.chat-action-btn:hover {
+  color: var(--active-blue);
+}
+
+.messages-area {
+  flex: 1;
+  padding: 24px 40px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.day-divider {
+  display: flex;
+  justify-content: center;
+  margin: 16px 0;
+}
+
+.day-divider span {
+  background-color: #e2e8f0;
+  color: var(--text-muted);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.message-wrapper {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  max-width: 65%;
+  width: fit-content;
+}
+
+.my-msg {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.other-msg {
+  align-self: flex-start;
+}
+
+.msg-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+.bubble {
+  padding: 11px 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.my-msg .bubble {
+  background-color: var(--msg-sent-bg);
+  color: var(--msg-sent-text);
+  border-radius: 18px 18px 2px 18px;
+}
+
+.other-msg .bubble {
+  background-color: var(--msg-received-bg);
+  color: var(--msg-received-text);
+  border: 1px solid var(--sidebar-border);
+  border-radius: 18px 18px 18px 2px;
+}
+
+.text {
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+.meta {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.ticks-blue {
+  color: #0ea5e9;
+  font-weight: bold;
+}
+
+.chat-input-panel {
+  height: 84px;
+  background-color: #ffffff;
+  border-top: 1px solid var(--sidebar-border);
+  display: flex;
+  align-items: center;
+  padding: 0 30px;
+  gap: 14px;
+}
+
+.input-bar {
+  flex: 1;
+  background-color: #f1f5f9;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  height: 48px;
+  gap: 12px;
+}
+
+.footer-input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  font-size: 14.5px;
+  color: var(--text-dark);
+}
+
+.footer-input::placeholder {
+  color: #94a3b8;
+}
+
+.bar-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.bar-btn:hover {
+  color: var(--active-blue);
+}
+
+.mic-send-btn {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: #ffffff;
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+  transition: transform 0.2s;
+}
+
+.mic-send-btn:hover {
+  transform: scale(1.05);
+}
+
+.chat-image-attachment {
+  max-width: 250px;
+  max-height: 250px;
+  border-radius: 8px;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.file-download-link {
+  color: #0284c7;
+  text-decoration: underline;
+  font-weight: 500;
+  display: inline-block;
+  padding: 4px 0;
+}
+</file>
+
+<file path="src/app/components/chat/components/chat-window/chat-window.html">
+<!-- src/app/components/chat/components/chat-window/chat-window.html -->
+<main class="chat-window">
+  <header class="chat-header" *ngIf="activeContact">
+    <div class="active-contact-info">
+      <div class="avatar-container">
+        <span class="online-dot" *ngIf="activeContact.isOnline"></span>
+      </div>
+      <div class="active-text">
+        <h3>{{ activeContact.name }}</h3>
+        <span class="status-subtitle" [style.color]="activeContact.isOnline ? '#22c55e' : '#94a3b8'">
+          {{ activeContact.isOnline ? 'מחובר' : 'מנותק' }}
+        </span>
+      </div>
+    </div>
+    <div class="chat-header-actions">
+      <button class="chat-action-btn"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg></button>
+      <button class="chat-action-btn"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.57a.977.977 0 0 0-1.01.24l-2.2 2.2a15.045 15.045 0 0 1-6.59-6.59l2.2-2.2c.28-.28.36-.67.25-1.02A11.36 11.36 0 0 1 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z"/></svg></button>
+      <button class="chat-action-btn"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg></button>
+    </div>
+  </header>
+
+  <section class="messages-area" #scrollContainer *ngIf="activeContact">
+    <div class="day-divider"><span>היום</span></div>
+
+    <div class="message-wrapper" 
+         *ngFor="let msg of activeContact.messages" 
+         [class.my-msg]="msg.isSent" 
+         [class.other-msg]="!msg.isSent">      
+      
+      <div class="bubble">
+        <!-- 👈 הצגת תמונה אם ההודעה היא מסוג תמונה -->
+        <div *ngIf="msg.fileUrl && isImage(msg.fileType)" class="file-preview-container">
+          <img [src]="msg.fileUrl" [alt]="msg.fileName" class="chat-image-attachment" />
+        </div>
+
+        <!-- 👈 הצגת קישור להורדת קובץ כללי (PDF, Doc, ZIP) -->
+        <div *ngIf="msg.fileUrl && !isImage(msg.fileType)" class="file-download-container">
+          <a [href]="msg.fileUrl" target="_blank" download class="file-download-link">
+            📄 {{ msg.fileName || 'הורד קובץ' }}
+          </a>
+        </div>
+
+        <!-- הצגת הטקסט (אם אין קובץ או ככותרת לקובץ) -->
+        <p class="text" *ngIf="!msg.fileUrl">{{ msg.text }}</p>
+
+        <div class="meta">
+          <span class="time">{{ msg.time }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="chat-input-panel" *ngIf="activeContact">
+    <div class="input-bar">
+      
+      <input type="text" 
+             placeholder="הקלד הודעה..." 
+             class="footer-input"
+             [(ngModel)]="newMessageText"
+             (keyup.enter)="send()">
+
+      <!-- 👈 Input מוסתר לבחירת קובץ -->
+      <input type="file" #fileInput style="display: none" (change)="onFileSelected($event)">
+
+      <!-- 👈 לחיצה על כפתור הסיכה תפעיל את ה-input المוסתר -->
+      <button class="bar-btn" (click)="fileInput.click()">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M16.5 6v11.5c0 2.21-1.79 4-4 4s-4-1.79-4-4V5a2.5 2.5 0 0 1 5 0v10.5c0 .55-.45 1-1 1s-1-.45-1-1V6H10v9.5c0 1.66 1.34 3 3 3s3-1.34 3-3V5a4 4 0 0 0-8 0v12.5c0 3.04 2.46 5.5 5.5 5.5s5.5-2.46 5.5-5.5V6h-1.5z"/></svg>
+      </button>
+    </div>
+    
+    <button class="mic-send-btn" (click)="send()">
+      <svg *ngIf="newMessageText.trim(); else micIcon" viewBox="0 0 24 24" width="22" height="22" style="transform: scaleX(-1);"><path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      <ng-template #micIcon>
+        <svg viewBox="0 0 24 24" width="22" height="22" class="mic-svg"><path fill="currentColor" d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>
+      </ng-template>
+    </button>
+  </footer>
+</main>
+</file>
+
+<file path="src/app/components/chat/components/chat-window/chat-window.ts">
+// src/app/components/chat/components/chat-window/chat-window.ts
+import { Component, Input, Output, EventEmitter, ViewChild, ElementRef, OnChanges, SimpleChanges, AfterViewChecked } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Contact } from '../../../../models';
+
+@Component({
+  selector: 'app-chat-window',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: './chat-window.html',
+  styleUrl: './chat-window.css'
+})
+export class ChatWindowComponent implements OnChanges, AfterViewChecked {
+  @ViewChild('scrollContainer') private scrollContainer!: ElementRef;
+
+  @Input() activeContact: Contact | null = null;
+  @Output() messageSent = new EventEmitter<string>();
+  @Output() fileSent = new EventEmitter<File>(); // 👈 אירוע חדש לשליחת קובץ
+
+  newMessageText: string = '';
+  private shouldScroll: boolean = false;
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['activeContact']) {
+      this.shouldScroll = true;
+    }
+  }
+
+  ngAfterViewChecked(): void {
+    if (this.shouldScroll) {
+      this.scrollToBottom();
+      this.shouldScroll = false;
+    }
+  }
+
+  send(): void {
+    if (!this.newMessageText.trim()) return;
+    this.messageSent.emit(this.newMessageText);
+    this.newMessageText = '';
+    this.shouldScroll = true;
+  }
+
+  // 👈 פונקציה המופעלת ברגע שהמשתמש בוחר קובץ מהמחשב
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0) {
+      const file = input.files[0];
+      this.fileSent.emit(file);
+      input.value = ''; // איפוס ה-input
+      this.shouldScroll = true;
+    }
+  }
+
+  // 👈 פונקציית עזר לבדיקה אם הקובץ הוא תמונה
+  isImage(fileType?: string): boolean {
+    return !!fileType && fileType.startsWith('image/');
+  }
+
+  private scrollToBottom(): void {
+    try {
+      if (this.scrollContainer) {
+        this.scrollContainer.nativeElement.scrollTop = this.scrollContainer.nativeElement.scrollHeight;
+      }
+    } catch (err) {}
+  }
+}
+</file>
+
+<file path="src/app/components/chat/components/nav-rail/nav-rail.css">
+.nav-rail {
+  width: 70px;
+  background-color: var(--nav-rail-bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.nav-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.nav-logo-bubble {
+  width: 46px;
+  height: 46px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.nav-items {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.nav-item-btn {
+  background: none;
+  border: none;
+  color: var(--nav-icon-color);
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+.nav-item-btn:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--nav-icon-active);
+}
+
+.logout-btn:hover {
+  background-color: rgba(241, 92, 109, 0.15);
+  color: #f15c6d;
+}
+
+.nav-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.nav-icon.active {
+  color: var(--nav-icon-active);
+}
+
+.nav-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  transition: border-color 0.2s;
+  object-fit: cover;
+}
+
+.nav-avatar:hover {
+  border-color: var(--nav-icon-active);
+}
+</file>
+
+<file path="src/app/components/chat/components/nav-rail/nav-rail.html">
+<nav class="nav-rail">
+  <div class="nav-top">
+    <div class="nav-logo-bubble">
+      <svg viewBox="0 0 24 24" class="nav-icon active"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12c0 1.54.36 2.98 1 4.28L2 22l5.72-1c1.3.64 2.74 1 4.28 1 5.52 0 10-4.48 10-10S17.52 2 12 2zm1 14H11v-2h2v2zm0-4H11V7h2v5z"/></svg>
+    </div>
+    <div class="nav-items">
+      <button class="nav-item-btn" title="צ'אטים">
+        <svg viewBox="0 0 24 24" class="nav-icon"><path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      </button>
+      <button class="nav-item-btn" title="שיחות">
+        <svg viewBox="0 0 24 24" class="nav-icon"><path fill="currentColor" d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.57a.977.977 0 0 0-1.01.24l-2.2 2.2a15.045 15.045 0 0 1-6.59-6.59l2.2-2.2c.28-.28.36-.67.25-1.02A11.36 11.36 0 0 1 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z"/></svg>
+      </button>
+      <button class="nav-item-btn" title="מועדפים">
+        <svg viewBox="0 0 24 24" class="nav-icon"><path fill="currentColor" d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+      </button>
+    </div>
+  </div>  
+
+  <!-- חלק תחתון: לחצן התנתקות -->
+  <div class="nav-bottom">
+    <button class="nav-item-btn logout-btn" (click)="onLogout()" title="התנתק מהמערכת">
+      <svg viewBox="0 0 24 24" class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+        <polyline points="16 17 21 12 16 7"></polyline>
+        <line x1="21" y1="12" x2="9" y2="12"></line>
+      </svg>
+    </button>    
+  </div>
+</nav>
+</file>
+
+<file path="src/app/components/chat/components/nav-rail/nav-rail.ts">
+// src/app/components/chat/components/nav-rail/nav-rail.ts
+import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { User } from '../../../../models';
+
+@Component({
+  selector: 'app-nav-rail',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './nav-rail.html',
+  styleUrl: './nav-rail.css'
+})
+export class NavRailComponent {
+  @Input() currentUser: User | null = null;
+  @Output() logout = new EventEmitter<void>();
+
+  onLogout(): void {
+    this.logout.emit();
+  }
+}
+</file>
+
+<file path="src/app/components/chat/components/sidebar/sidebar.css">
+.sidebar {
+  width: 400px;
+  background-color: var(--sidebar-bg);
+  border-left: 1px solid var(--sidebar-border);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.02);
+  height: 100%;
+}
+
+.sidebar-header {
+  padding: 24px 20px 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sidebar-header h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.action-btn {
+  background: #f1f5f9;
+  border: none;
+  color: var(--text-muted);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.action-btn:hover {
+  background-color: #e2e8f0;
+  color: var(--text-dark);
+}
+
+.search-container {
+  padding: 12px 20px;
+}
+
+.search-box {
+  background-color: #f1f5f9;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  gap: 10px;
+  height: 40px;
+}
+
+.search-icon {
+  color: var(--text-muted);
+}
+
+.search-input {
+  background: none;
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 14px;
+  color: var(--text-dark);
+}
+
+.search-input::placeholder {
+  color: #94a3b8;
+}
+
+.filter-pills {
+  display: flex;
+  padding: 10px 20px 16px 20px;
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.pill {
+  background-color: #f1f5f9;
+  border: none;
+  color: var(--text-muted);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.pill:hover {
+  background-color: #e2e8f0;
+}
+
+.pill.active {
+  background-color: var(--active-blue);
+  color: #ffffff;
+}
+
+.contacts-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 10px;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  padding: 14px;
+  gap: 12px;
+  border-radius: 14px;
+  cursor: pointer;
+  margin-bottom: 4px;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.contact-card:hover {
+  background-color: #f8fafc;
+}
+
+.contact-card.active {
+  background-color: var(--highlight-lightblue);
+  border-color: rgba(37, 99, 235, 0.08);
+}
+
+.contact-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.contact-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.contact-name {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text-dark);
+}
+
+.message-time {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.message-time.highlight {
+  color: var(--active-blue);
+  font-weight: 600;
+}
+
+.contact-bottom-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.last-message {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 170px;
+}
+
+.last-message.unread {
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+.indicators {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mute-svg {
+  color: #cbd5e1;
+}
+
+.badge {
+  background-color: var(--active-blue);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 5px;
+}
+</file>
+
+<file path="src/app/components/chat/components/sidebar/sidebar.html">
+<aside class="sidebar">
+  <header class="sidebar-header">
+    <h2>צ'אטים</h2>
+    <div class="header-actions">
+      <button class="action-btn"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button>
+      <button class="action-btn"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg></button>
+    </div>
+  </header>
+
+  <div class="search-container">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" class="search-icon" width="18" height="18"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+      <input type="text" 
+             placeholder="חפש שיחה או התחל חדשה" 
+             class="search-input"
+             (input)="onSearchInput($event)">
+    </div>
+  </div>
+
+  <div class="filter-pills">
+    <button class="pill" [class.active]="activeFilter === 'הכל'" (click)="filterChanged.emit('הכל')">הכל</button>
+    <button class="pill" [class.active]="activeFilter === 'לא נקראו'" (click)="filterChanged.emit('לא נקראו')">לא נקראו</button>
+    <button class="pill" [class.active]="activeFilter === 'קבוצות'" (click)="filterChanged.emit('קבוצות')">קבוצות</button>
+    <button class="pill" [class.active]="activeFilter === 'מועדפים'" (click)="filterChanged.emit('מועדפים')">מועדפים</button>
+  </div>
+
+  <div class="contacts-list">
+    <div class="contact-card" 
+         *ngFor="let contact of contacts" 
+         [class.active]="contact.id === activeContact?.id"
+         (click)="contactSelected.emit(contact)">
+      
+      <div class="contact-info">
+        <div class="contact-meta">
+          <span class="contact-name">{{ contact.name }}</span>
+          <span class="message-time" [class.highlight]="contact.unreadCount">{{ contact.time }}</span>
+        </div>
+        <div class="contact-bottom-line">
+          <p class="last-message" [class.unread]="contact.unreadCount">{{ contact.lastMessage }}</p>
+          <div class="indicators">
+            <span class="muted-icon" *ngIf="contact.isMuted">
+              <svg viewBox="0 0 24 24" width="14" height="14" class="mute-svg"><path fill="currentColor" d="M3.63 3.63L2.22 5.04 7.18 10H3v4h4l5 5v-5.18l5.17 5.17c-.42.27-.87.49-1.37.62v2.01c1.03-.28 1.96-.8 2.75-1.48l2.42 2.41 1.41-1.41L3.63 3.63zm12.19 12.19L12 12.01V5l5 5c1.6 1.6 1.6 4.19 0 5.81V12c-.5.13-.95.35-1.37.62l1.55 1.55c.78-.68 1.41-1.54 1.76-2.52h2.01c-.43 1.54-1.29 2.91-2.43 3.93l1.43 1.43-1.41 1.41-1.51-1.5z"/></svg>
+            </span>
+            <span class="badge" *ngIf="contact.unreadCount">{{ contact.unreadCount }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</aside>
+</file>
+
+<file path="src/app/components/chat/components/sidebar/sidebar.ts">
+// src/app/components/chat/components/sidebar/sidebar.ts
+import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Contact } from '../../../../models';
+
+@Component({
+  selector: 'app-sidebar',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './sidebar.html',
+  styleUrl: './sidebar.css'
+})
+export class SidebarComponent {
+  @Input() contacts: Contact[] | null = [];
+  @Input() activeContact: Contact | null = null;
+  @Input() activeFilter: string | null = 'הכל';
+
+  @Output() contactSelected = new EventEmitter<Contact>();
+  @Output() searchChanged = new EventEmitter<string>();
+  @Output() filterChanged = new EventEmitter<string>();
+
+  onSearchInput(event: Event): void {
+    const value = (event.target as HTMLInputElement).value;
+    this.searchChanged.emit(value);
+  }
+}
+</file>
+
+<file path="src/app/components/login/login.css">
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100vw;
+  background-color: var(--bg-main, #f1f5f9);
+  direction: rtl;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.auth-card {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 420px;
+  border-radius: 20px;
+  padding: 36px 32px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+  border: 1px solid #e2e8f0;
+}
+
+.brand-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.logo-icon {
+  width: 52px;
+  height: 52px;
+  background-color: #e0f2fe;
+  color: #0284c7;
+  border-radius: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 16px auto;
+}
+
+.brand-header h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+.brand-header p {
+  font-size: 13.5px;
+  color: #64748b;
+  margin: 0;
+}
+
+.error-banner {
+  background-color: #fef2f2;
+  color: #ef4444;
+  border: 1px solid #fee2e2;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.form-group input {
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  padding: 0 14px;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s;
+  background-color: #f8fafc;
+  box-sizing: border-box;
+}
+
+.form-group input:focus {
+  border-color: #0284c7;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+}
+
+.form-group input.is-invalid {
+  border-color: #ef4444;
+  background-color: #fef2f2;
+}
+
+.error-text {
+  font-size: 11.5px;
+  color: #ef4444;
+}
+
+.submit-btn {
+  height: 46px;
+  background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.2);
+}
+
+.submit-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.3);
+}
+
+.toggle-footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 13.5px;
+  color: #64748b;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  align-items: center;
+}
+
+.toggle-btn {
+  background: none;
+  border: none;
+  color: #0284c7;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  font-size: 13.5px;
+  text-decoration: none;
+}
+
+.toggle-btn:hover {
+  text-decoration: underline;
+}
+</file>
+
+<file path="src/app/components/login/login.html">
+<div class="auth-container">
+  <div class="auth-card">
+    
+    <div class="brand-header">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" width="32" height="32"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12c0 1.54.36 2.98 1 4.28L2 22l5.72-1c1.3.64 2.74 1 4.28 1 5.52 0 10-4.48 10-10S17.52 2 12 2zm1 14H11v-2h2v2zm0-4H11V7h2v5z"/></svg>
+      </div>
+      <h2>התחברות למערכת</h2>
+      <p>ברוך שובך! הזן את פרטיך כדי להיכנס</p>
+    </div>
+
+    <div class="error-banner" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
+      <!-- מספר טלפון -->
+      <div class="form-group">
+        <label>מספר טלפון</label>
+        <input type="tel" 
+               formControlName="phoneNumber" 
+               placeholder="0501234567" 
+               [class.is-invalid]="loginForm.get('phoneNumber')?.touched && loginForm.get('phoneNumber')?.invalid">
+        <span class="error-text" *ngIf="loginForm.get('phoneNumber')?.touched && loginForm.get('phoneNumber')?.hasError('required')">שדה חובה</span>
+      </div>
+
+      <!-- סיסמה -->
+      <div class="form-group">
+        <label>סיסמה</label>
+        <input type="password" 
+               formControlName="password" 
+               placeholder="••••••••" 
+               [class.is-invalid]="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+        <span class="error-text" *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.hasError('required')">שדה חובה</span>
+      </div>
+
+      <button type="submit" class="submit-btn" [disabled]="isLoading">
+        {{ isLoading ? 'מתחבר...' : 'התחבר' }}
+      </button>
+    </form>
+
+    <div class="toggle-footer">
+      <span>אין לך חשבון עדיין?</span>
+      <a routerLink="/register" class="toggle-btn">הירשם עכשיו</a>
+    </div>
+
+  </div>
+</div>
+</file>
+
+<file path="src/app/components/login/login.ts">
+// src/app/components/login/login.ts
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
+
+@Component({
+  selector: 'app-login',
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule, RouterLink],
+  templateUrl: './login.html',
+  styleUrl: './login.css'
+})
+export class LoginComponent implements OnInit {
+  loginForm!: FormGroup;
+  errorMessage: string = '';
+  isLoading: boolean = false;
+
+  constructor(
+    private fb: FormBuilder,
+    private authService: AuthService,
+    private router: Router
+  ) {}
+
+  ngOnInit(): void {
+    this.loginForm = this.fb.group({
+      phoneNumber: ['', [Validators.required]],
+      password: ['', [Validators.required, Validators.minLength(6)]]
+    });
+  }
+
+  onSubmit(): void {
+    if (this.loginForm.invalid) {
+      this.loginForm.markAllAsTouched();
+      return;
+    }
+
+    this.errorMessage = '';
+    this.isLoading = true;
+
+    const { phoneNumber, password } = this.loginForm.value;
+
+    this.authService.login({ phoneNumber, password }).subscribe({
+      next: () => {
+        this.isLoading = false;
+        this.router.navigate(['/chat']);
+      },
+      error: (err) => {
+        this.isLoading = false;
+        this.errorMessage = err.error?.message || err.error || 'מספר טלפון או סיסמה שגויים';
+      }
+    });
+  }
+}
+</file>
+
+<file path="src/app/components/register/register.css">
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100vw;
+  background-color: var(--bg-main, #f1f5f9);
+  direction: rtl;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.auth-card {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 440px;
+  border-radius: 20px;
+  padding: 32px 32px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+  border: 1px solid #e2e8f0;
+}
+
+.brand-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.logo-icon {
+  width: 48px;
+  height: 48px;
+  background-color: #e0f2fe;
+  color: #0284c7;
+  border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 12px auto;
+}
+
+.brand-header h2 {
+  font-size: 21px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.brand-header p {
+  font-size: 13px;
+  color: #64748b;
+  margin: 0;
+}
+
+.error-banner {
+  background-color: #fef2f2;
+  color: #ef4444;
+  border: 1px solid #fee2e2;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-group label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.form-group input {
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  padding: 0 14px;
+  font-size: 13.5px;
+  outline: none;
+  transition: all 0.2s;
+  background-color: #f8fafc;
+  box-sizing: border-box;
+}
+
+.form-group input:focus {
+  border-color: #0284c7;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+}
+
+.form-group input.is-invalid {
+  border-color: #ef4444;
+  background-color: #fef2f2;
+}
+
+.error-text {
+  font-size: 11px;
+  color: #ef4444;
+}
+
+.submit-btn {
+  height: 44px;
+  background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.2);
+}
+
+.submit-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.3);
+}
+
+.toggle-footer {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 13px;
+  color: #64748b;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  align-items: center;
+}
+
+.toggle-btn {
+  background: none;
+  border: none;
+  color: #0284c7;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.toggle-btn:hover {
+  text-decoration: underline;
+}
+</file>
+
+<file path="src/app/components/register/register.html">
+<!-- register.html -->
+
+<div class="auth-container">
+  <div class="auth-card">
+    
+    <div class="brand-header">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" width="32" height="32"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12c0 1.54.36 2.98 1 4.28L2 22l5.72-1c1.3.64 2.74 1 4.28 1 5.52 0 10-4.48 10-10S17.52 2 12 2zm1 14H11v-2h2v2zm0-4H11V7h2v5z"/></svg>
+      </div>
+      <h2>יצירת חשבון חדש</h2>
+      <p>התחל להתכתב בזמן אמת</p>
+    </div>
+
+    <!-- באנר הצגת שגיאות (כגון מספר טלפון תפוס) -->
+    <div class="error-banner" *ngIf="errorMessage" style="background-color: #f8d7da; color: #721c24; padding: 10px; border-radius: 6px; margin-bottom: 15px; text-align: center;">
+      {{ errorMessage }}
+    </div>
+
+    <!-- באנר הצלחה -->
+    <div class="success-banner" *ngIf="successMessage" style="background-color: #d4edda; color: #155724; padding: 10px; border-radius: 6px; margin-bottom: 15px; text-align: center;">
+      {{ successMessage }}
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-form">
+      <!-- שם תצוגה -->
+      <div class="form-group">
+        <label>שם מלא</label>
+        <input type="text" 
+               formControlName="displayName" 
+               [class.is-invalid]="registerForm.get('displayName')?.touched && registerForm.get('displayName')?.invalid">
+        <span class="error-text" *ngIf="registerForm.get('displayName')?.touched && registerForm.get('displayName')?.hasError('required')">שדה חובה</span>
+        <span class="error-text" *ngIf="registerForm.get('displayName')?.touched && registerForm.get('displayName')?.hasError('minlength')">שם חייב להכיל לפחות 2 תווים</span>
+      </div>
+
+      <!-- מספר טלפון -->
+      <div class="form-group">
+        <label>מספר טלפון</label>
+        <input type="tel" 
+               formControlName="phoneNumber" 
+               [class.is-invalid]="registerForm.get('phoneNumber')?.touched && registerForm.get('phoneNumber')?.invalid">
+        <span class="error-text" *ngIf="registerForm.get('phoneNumber')?.touched && registerForm.get('phoneNumber')?.hasError('required')">שדה חובה</span>
+      </div>
+
+      <!-- סיסמה -->
+      <div class="form-group">
+        <label>סיסמה</label>
+        <input type="password" 
+               formControlName="password" 
+               [class.is-invalid]="registerForm.get('password')?.touched && registerForm.get('password')?.invalid">
+        <span class="error-text" *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.hasError('required')">שדה חובה</span>
+        <span class="error-text" *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.hasError('minlength')">הסיסמה חייבת להכיל לפחות 6 תווים</span>
+      </div>
+
+      <!-- אימות סיסמה -->
+      <div class="form-group">
+        <label>אימות סיסמה</label>
+        <input type="password" 
+               formControlName="confirmPassword" 
+               [class.is-invalid]="registerForm.get('confirmPassword')?.touched && (registerForm.get('confirmPassword')?.invalid || registerForm.hasError('passwordMismatch'))">
+        <span class="error-text" *ngIf="registerForm.get('confirmPassword')?.touched && registerForm.get('confirmPassword')?.hasError('required')">שדה חובה</span>
+        <span class="error-text" *ngIf="registerForm.get('confirmPassword')?.touched && registerForm.hasError('passwordMismatch')">הסיסמאות אינן תואמות</span>
+      </div>
+
+      <button type="submit" class="submit-btn" [disabled]="isLoading">
+        {{ isLoading ? 'יוצר חשבון...' : 'צור חשבון' }}
+      </button>
+    </form>
+
+    <div class="toggle-footer">
+      <span>כבר יש לך חשבון?</span>
+      <a routerLink="/login" class="toggle-btn">התחבר כאן</a>
+    </div>
+
+  </div>
+</div>
+</file>
+
+<file path="src/app/components/register/register.ts">
+// src/app/components/register/register.ts
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ReactiveFormsModule, FormBuilder, FormGroup, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
+
+@Component({
+  selector: 'app-register',
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule, RouterLink],
+  templateUrl: './register.html',
+  styleUrl: './register.css'
+})
+export class RegisterComponent implements OnInit {
+  registerForm!: FormGroup;
+  errorMessage: string = '';
+  successMessage: string = '';
+  isLoading: boolean = false;
+
+  constructor(
+    private fb: FormBuilder,
+    private authService: AuthService,
+    private router: Router
+  ) {}
+
+  ngOnInit(): void {
+    this.registerForm = this.fb.group({
+      displayName: ['', [Validators.required, Validators.minLength(2)]],
+      phoneNumber: ['', [Validators.required]],
+      password: ['', [Validators.required, Validators.minLength(6)]],
+      confirmPassword: ['', [Validators.required]]
+    }, { validators: this.passwordMatchValidator });
+  }
+  
+  private passwordMatchValidator(control: AbstractControl): ValidationErrors | null {
+    const password = control.get('password')?.value;
+    const confirmPassword = control.get('confirmPassword')?.value;
+    
+    if (password && confirmPassword && password !== confirmPassword) {
+      return { passwordMismatch: true };
+    }
+    return null;
+  }
+
+  onSubmit(): void {
+    if (this.registerForm.invalid) {
+      this.registerForm.markAllAsTouched();
+      return;
+    }
+
+    this.errorMessage = '';
+    this.successMessage = '';
+    this.isLoading = true;
+
+    const { displayName, phoneNumber, password } = this.registerForm.value;
+
+    this.authService.register({ displayName, phoneNumber, password }).subscribe({
+      next: () => {
+        this.isLoading = false;
+        this.successMessage = 'החשבון נוצר בהצלחה! מעביר לעמוד ההתחברות...';
+        setTimeout(() => this.router.navigate(['/login']), 1500);
+      },
+      error: (err) => {
+        this.isLoading = false;
+        this.errorMessage = typeof err.error === 'string' 
+          ? err.error 
+          : (err.error?.message || err.error?.title || 'מספר הטלפון כבר קיים במערכת או שאירעה שגיאה בהרשמה.');
+      }
+    });
+  }
+}
+</file>
+
+<file path="src/app/guards/auth.guard.ts">
+// src/app/guards/auth.guard.ts
+import { inject } from '@angular/core';
+import { CanActivateFn, Router } from '@angular/router';
+import { map, take } from 'rxjs/operators';
+import { AuthService } from '../services/auth.service';
+
+export const authGuard: CanActivateFn = () => {
+  const authService = inject(AuthService);
+  const router = inject(Router);
+
+  return authService.isLoggedIn.pipe(
+    take(1),
+    map(loggedIn => {
+      if (loggedIn) {
+        return true;
+      } else {
+        router.navigate(['/login']);
+        return false;
+      }
+    })
+  );
+};
+</file>
+
+<file path="src/app/interceptors/jwt.interceptor.ts">
+// src/app/interceptors/jwt.interceptor.ts
+import { HttpInterceptorFn } from '@angular/common/http';
+import { inject } from '@angular/core';
+import { AuthService } from '../services/auth.service';
+
+export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
+  const authService = inject(AuthService);
+  const token = authService.getToken();
+
+  if (token) {
+    req = req.clone({
+      setHeaders: {
+        Authorization: `Bearer ${token}`
+      }
+    });
+  }
+
+  return next(req);
+};
+</file>
+
+<file path="src/app/models/contact.model.ts">
+// src/app/models/contact.model.ts
+import { Message } from './message.model'; 
+
+export interface Contact {
+  id: string;
+  name: string;
+  lastMessage: string;
+  time: string;
+  unreadCount?: number;
+  isMuted?: boolean;
+  avatar: string;
+  isOnline: boolean;
+  messages: Message[]; // שימוש בישות המיובאת
+}
+</file>
+
+<file path="src/app/models/index.ts">
+export * from './user.model';
+export * from './message.model';
+export * from './contact.model';
+</file>
+
+<file path="src/app/models/message.model.ts">
+// src/app/models/message.model.ts
+export interface Message {
+  text: string;
+  isSent: boolean;
+  time: string;
+  fileUrl?: string;
+  fileName?: string;
+  fileType?: string;
+}
+
+export interface SendMessageDto {
+  recipientId: string;
+  content: string;
+}
+</file>
+
+<file path="src/app/models/user.model.ts">
+// src/app/models/user.model.ts
+
+export interface User {
+  id: string; 
+  displayName: string;
+  phoneNumber: string;
+  profileImageUrl?: string;
+  about?: string;
+  token?: string;
+}
+
+export interface AuthResponse {
+  user: User;
+  token: string;
+}
+
+export interface LoginCredentials {
+  phoneNumber: string;
+  password: string;
+}
+
+export interface RegisterData {
+  displayName: string;
+  phoneNumber: string;
+  password: string;
+}
+</file>
+
+<file path="src/app/services/auth.service.ts">
+// src/app/services/auth.service.ts
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { BehaviorSubject, Observable } from 'rxjs';
+import { map, tap } from 'rxjs/operators';
+import { User, LoginCredentials, RegisterData } from '../models';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class AuthService {
+  private apiUrl = 'https://localhost:7104/api/auth';
+
+  private currentUserSubject = new BehaviorSubject<User | null>(this.getUserFromStorage());  
+  public currentUser$ = this.currentUserSubject.asObservable();
+
+  constructor(
+    private http: HttpClient
+  ) {}
+
+  public get currentUserValue(): User | null {
+    return this.currentUserSubject.value;
+  }
+
+  public get isLoggedIn(): Observable<boolean> {
+    return this.currentUser$.pipe(
+      map(user => !!user)
+    );
+  }
+
+  login(credentials: LoginCredentials): Observable<User> {
+    return this.http.post<User>(`${this.apiUrl}/login`, credentials).pipe(
+      tap(user => this.handleAuthSuccess(user))
+    );
+  }
+
+  register(userData: RegisterData): Observable<User> {
+    return this.http.post<User>(`${this.apiUrl}/register`, userData).pipe(
+      tap(user => this.handleAuthSuccess(user))
+    );
+  }
+
+  logout(): void {
+    localStorage.removeItem('user');
+    localStorage.removeItem('token');
+    this.currentUserSubject.next(null);
+  }
+
+  getToken(): string | null {
+    return localStorage.getItem('token');
+  }
+
+  private handleAuthSuccess(user: User): void {
+    if (user && user.token) {
+      localStorage.setItem('token', user.token);
+    }
+    localStorage.setItem('user', JSON.stringify(user));
+    this.currentUserSubject.next(user);
+  }
+
+  private getUserFromStorage(): User | null {
+    const userJson = localStorage.getItem('user');
+    if (!userJson) return null;
+
+    try {
+      return JSON.parse(userJson);
+    } catch {
+      return null;
+    }
+  }
+}
+</file>
+
+<file path="src/app/services/chat.service.ts">
+// src/app/services/chat.service.ts
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { BehaviorSubject, combineLatest, Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
+import * as signalR from '@microsoft/signalr';
+import { AuthService } from './auth.service';
+import { Contact, Message, SendMessageDto } from '../models';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ChatService {
+  private apiUrl = 'https://localhost:7104/api';
+  private hubUrl = 'https://localhost:7104/hubs/chat';
+  private hubConnection?: signalR.HubConnection;
+
+  private contactsSubject = new BehaviorSubject<Contact[]>([]);
+  private activeContactSubject = new BehaviorSubject<Contact | null>(null);
+  private searchQuerySubject = new BehaviorSubject<string>('');
+  private activeFilterSubject = new BehaviorSubject<string>('הכל');
+
+  public activeContact$ = this.activeContactSubject.asObservable();
+  public searchQuery$ = this.searchQuerySubject.asObservable();
+  public activeFilter$ = this.activeFilterSubject.asObservable();
+  public filteredContacts$: Observable<Contact[]>;
+
+  constructor(
+    private http: HttpClient,
+    private authService: AuthService
+  ) {
+    this.filteredContacts$ = combineLatest([
+      this.contactsSubject,
+      this.searchQuerySubject,
+      this.activeFilterSubject
+    ]).pipe(
+      map(([contacts, query, filter]) => {
+        return contacts.filter(contact => {
+          const matchesSearch = contact.name.toLowerCase().includes(query.toLowerCase()) ||
+                                (contact.lastMessage && contact.lastMessage.toLowerCase().includes(query.toLowerCase()));
+
+          let matchesFilter = true;
+          if (filter === 'לא נקראו') {
+            matchesFilter = !!contact.unreadCount && contact.unreadCount > 0;
+          } else if (filter === 'קבוצות') {
+            matchesFilter = contact.name.includes('צוות') || contact.name.includes('קבוצה');
+          }
+
+          return matchesSearch && matchesFilter;
+        });
+      })
+    );
+  }
+
+  public get activeContact(): Contact | null {
+    return this.activeContactSubject.value;
+  }
+
+  public setSearchQuery(query: string): void {
+    this.searchQuerySubject.next(query);
+  }
+
+  public setFilter(filter: string): void {
+    this.activeFilterSubject.next(filter);
+  }
+
+  // --- טעינת אנשי קשר ---
+  public loadContacts(): Observable<Contact[]> {
+    const currentUser = this.authService.currentUserValue;
+    
+    return this.http.get<any[]>(`${this.apiUrl}/users`).pipe(
+      map(users => {
+        const mappedContacts: Contact[] = users
+          .filter(u => u.id?.toLowerCase() !== currentUser?.id?.toLowerCase())
+          .map(u => ({
+            id: u.id,
+            name: u.displayName || u.phoneNumber,
+            lastMessage: '',
+            time: '',
+            avatar: u.profileImageUrl || 'https://avatar.iran.liara.run/public/12',
+            isOnline: u.isOnline ?? false,
+            messages: []
+          }));
+
+        this.contactsSubject.next(mappedContacts);
+
+        if (mappedContacts.length > 0 && !this.activeContact) {
+          this.selectContact(mappedContacts[0]);
+        }
+        return mappedContacts;
+      })
+    );
+  }
+
+  public selectContact(contact: Contact): void {
+    contact.unreadCount = 0;
+    this.activeContactSubject.next(contact);
+
+    const currentUser = this.authService.currentUserValue;
+
+    this.http.get<any[]>(`${this.apiUrl}/messages/chat/${contact.id}`).subscribe({
+      next: (messagesDto) => {
+        const mappedMessages: Message[] = messagesDto.map(m => {
+          const sentDate = new Date(m.sentAt || Date.now());
+          return {
+            text: m.content,
+            isSent: m.senderId?.toLowerCase() === currentUser?.id?.toLowerCase(),
+            time: sentDate.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }),
+            fileUrl: m.fileUrl,
+            fileName: m.fileName,
+            fileType: m.fileType
+          };
+        });
+
+        contact.messages = mappedMessages;
+        if (mappedMessages.length > 0) {
+          const last = mappedMessages[mappedMessages.length - 1];
+          contact.lastMessage = last.fileUrl ? `📎 קובץ: ${last.fileName}` : last.text;
+          contact.time = last.time;
+        }
+
+        this.activeContactSubject.next({ ...contact });
+        this.contactsSubject.next([...this.contactsSubject.value]);
+      },
+      error: (err) => console.error('שגיאה בטעינת הודעות:', err)
+    });
+  }
+
+  // --- שליחת הודעת טקסט ---
+  public sendMessage(text: string): void {
+    const active = this.activeContact;
+    if (!active) return;
+
+    const payload: SendMessageDto = { recipientId: active.id, content: text };
+
+    this.http.post<any>(`${this.apiUrl}/messages`, payload).subscribe({
+      next: (res) => {
+        const timeString = new Date(res.sentAt || Date.now()).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
+        const newMsg: Message = { text: res.content, isSent: true, time: timeString };
+
+        active.messages.push(newMsg);
+        active.lastMessage = res.content;
+        active.time = timeString;
+
+        this.activeContactSubject.next({ ...active });
+        this.contactsSubject.next([...this.contactsSubject.value]);
+      },
+      error: (err) => console.error('שגיאה בשליחת הודעה לשרת:', err)
+    });
+  }
+
+  // --- שליחת קובץ ---
+  public sendFile(file: File): void {
+    const active = this.activeContact;
+    if (!active) return;
+
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('recipientId', active.id);
+
+    this.http.post<any>(`${this.apiUrl}/messages/upload`, formData).subscribe({
+      next: (res) => {
+        const timeString = new Date(res.sentAt || Date.now()).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
+        const newMsg: Message = {
+          text: res.content,
+          isSent: true,
+          time: timeString,
+          fileUrl: res.fileUrl,
+          fileName: res.fileName,
+          fileType: res.fileType
+        };
+
+        active.messages.push(newMsg);
+        active.lastMessage = `📎 קובץ: ${res.fileName}`;
+        active.time = timeString;
+
+        this.activeContactSubject.next({ ...active });
+        this.contactsSubject.next([...this.contactsSubject.value]);
+      },
+      error: (err) => console.error('שגיאה בשליחת קובץ:', err)
+    });
+  }
+
+  // --- SignalR Real-Time Logic ---
+  public startSignalRConnection(): void {
+    if (this.hubConnection && (this.hubConnection.state === signalR.HubConnectionState.Connected || this.hubConnection.state === signalR.HubConnectionState.Connecting)) {
+      return;
+    }
+
+    this.hubConnection = new signalR.HubConnectionBuilder()
+      .withUrl(this.hubUrl, {
+        accessTokenFactory: () => this.authService.getToken() || ''
+      })
+      .withAutomaticReconnect()
+      .build();
+
+    this.hubConnection
+      .start()
+      .then(() => console.log('SignalR Connection established'))
+      .catch(err => console.error('Error starting SignalR Connection:', err));
+
+    this.hubConnection.off('ReceiveMessage');
+    this.hubConnection.off('UserConnected');
+    this.hubConnection.off('UserDisconnected');
+
+    this.hubConnection.on('ReceiveMessage', (msg: any) => this.handleIncomingMessage(msg));
+    this.hubConnection.on('UserConnected', (userId: string) => this.updateUserOnlineStatus(userId, true));
+    this.hubConnection.on('UserDisconnected', (userId: string) => this.updateUserOnlineStatus(userId, false));
+  }
+
+  public stopSignalRConnection(): void {
+    if (this.hubConnection) {
+      this.hubConnection.stop()
+        .then(() => console.log('SignalR Connection stopped'))
+        .catch(err => console.error('Error stopping SignalR Connection:', err));
+    }
+  }
+
+  private handleIncomingMessage(msg: any): void {
+    const timeString = new Date(msg.sentAt || Date.now()).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
+    const contacts = this.contactsSubject.value;
+    const sender = contacts.find(c => c.id?.toLowerCase() === msg.senderId?.toLowerCase());
+
+    if (sender) {
+      const newMsg: Message = { 
+        text: msg.content, 
+        isSent: false, 
+        time: timeString,
+        fileUrl: msg.fileUrl,
+        fileName: msg.fileName,
+        fileType: msg.fileType
+      };
+      sender.messages.push(newMsg);
+      sender.lastMessage = msg.fileUrl ? `📎 קובץ: ${msg.fileName}` : msg.content;
+      sender.time = timeString;
+
+      const active = this.activeContact;
+      if (active?.id?.toLowerCase() !== sender.id?.toLowerCase()) {
+        sender.unreadCount = (sender.unreadCount || 0) + 1;
+      } else {
+        this.activeContactSubject.next({ ...active });
+      }
+
+      this.contactsSubject.next([...contacts]);
+    } else {
+      this.loadContacts().subscribe();
+    }
+  }
+
+  private updateUserOnlineStatus(userId: string, isOnline: boolean): void {
+    const contacts = this.contactsSubject.value;
+    const contact = contacts.find(c => c.id?.toLowerCase() === userId?.toLowerCase());
+
+    if (contact) {
+      contact.isOnline = isOnline;
+      const active = this.activeContact;
+      if (active?.id?.toLowerCase() === userId?.toLowerCase()) {
+        active.isOnline = isOnline;
+        this.activeContactSubject.next({ ...active });
+      }
+      this.contactsSubject.next([...contacts]);
+    }
+  }
+}
+</file>
+
+</files>

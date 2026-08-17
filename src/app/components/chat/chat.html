@@ -1,0 +1,32 @@
+<!-- src/app/components/chat/chat.html -->
+<div class="chat-layout">
+  
+  <app-nav-rail
+    [currentUser]="currentUser"
+    (logout)="logout()">
+  </app-nav-rail>
+
+  <app-sidebar
+    [contacts]="(chatService.filteredContacts$ | async) || []"
+    [activeContact]="activeContact"
+    [activeFilter]="chatService.activeFilter$ | async"
+    (contactSelected)="selectContact($event)"
+    (searchChanged)="onSearchChange($event)"
+    (filterChanged)="setFilter($event)">
+  </app-sidebar>
+
+  <app-chat-window
+    *ngIf="activeContact; else noChatSelected"
+    [activeContact]="activeContact"
+    (messageSent)="sendMessage($event)"
+    (fileSent)="sendFile($event)">
+  </app-chat-window>
+
+  <ng-template #noChatSelected>
+    <div class="no-chat-placeholder">
+      <h3>WhatsApp Web</h3>
+      <p>בחר איש קשר כדי להתחיל להתכתב בזמן אמת</p>
+    </div>
+  </ng-template>
+
+</div>

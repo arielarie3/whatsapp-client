@@ -1,0 +1,78 @@
+<!-- src/app/components/chat/components/chat-window/chat-window.html -->
+<main class="chat-window">
+  <header class="chat-header" *ngIf="activeContact">
+    <div class="active-contact-info">
+      <div class="avatar-container">
+        <span class="online-dot" *ngIf="activeContact.isOnline"></span>
+      </div>
+      <div class="active-text">
+        <h3>{{ activeContact.name }}</h3>
+        <span class="status-subtitle" [style.color]="activeContact.isOnline ? '#22c55e' : '#94a3b8'">
+          {{ activeContact.isOnline ? 'מחובר' : 'מנותק' }}
+        </span>
+      </div>
+    </div>
+    <div class="chat-header-actions">
+      <button class="chat-action-btn"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg></button>
+      <button class="chat-action-btn"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.57a.977.977 0 0 0-1.01.24l-2.2 2.2a15.045 15.045 0 0 1-6.59-6.59l2.2-2.2c.28-.28.36-.67.25-1.02A11.36 11.36 0 0 1 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z"/></svg></button>
+      <button class="chat-action-btn"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg></button>
+    </div>
+  </header>
+
+  <section class="messages-area" #scrollContainer *ngIf="activeContact">
+    <div class="day-divider"><span>היום</span></div>
+
+    <div class="message-wrapper" 
+         *ngFor="let msg of activeContact.messages" 
+         [class.my-msg]="msg.isSent" 
+         [class.other-msg]="!msg.isSent">      
+      
+      <div class="bubble">
+        <!-- 👈 הצגת תמונה אם ההודעה היא מסוג תמונה -->
+        <div *ngIf="msg.fileUrl && isImage(msg.fileType)" class="file-preview-container">
+          <img [src]="msg.fileUrl" [alt]="msg.fileName" class="chat-image-attachment" />
+        </div>
+
+        <!-- 👈 הצגת קישור להורדת קובץ כללי (PDF, Doc, ZIP) -->
+        <div *ngIf="msg.fileUrl && !isImage(msg.fileType)" class="file-download-container">
+          <a [href]="msg.fileUrl" target="_blank" download class="file-download-link">
+            📄 {{ msg.fileName || 'הורד קובץ' }}
+          </a>
+        </div>
+
+        <!-- הצגת הטקסט (אם אין קובץ או ככותרת לקובץ) -->
+        <p class="text" *ngIf="!msg.fileUrl">{{ msg.text }}</p>
+
+        <div class="meta">
+          <span class="time">{{ msg.time }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="chat-input-panel" *ngIf="activeContact">
+    <div class="input-bar">
+      
+      <input type="text" 
+             placeholder="הקלד הודעה..." 
+             class="footer-input"
+             [(ngModel)]="newMessageText"
+             (keyup.enter)="send()">
+
+      <!-- 👈 Input מוסתר לבחירת קובץ -->
+      <input type="file" #fileInput style="display: none" (change)="onFileSelected($event)">
+
+      <!-- 👈 לחיצה על כפתור הסיכה תפעיל את ה-input المוסתר -->
+      <button class="bar-btn" (click)="fileInput.click()">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M16.5 6v11.5c0 2.21-1.79 4-4 4s-4-1.79-4-4V5a2.5 2.5 0 0 1 5 0v10.5c0 .55-.45 1-1 1s-1-.45-1-1V6H10v9.5c0 1.66 1.34 3 3 3s3-1.34 3-3V5a4 4 0 0 0-8 0v12.5c0 3.04 2.46 5.5 5.5 5.5s5.5-2.46 5.5-5.5V6h-1.5z"/></svg>
+      </button>
+    </div>
+    
+    <button class="mic-send-btn" (click)="send()">
+      <svg *ngIf="newMessageText.trim(); else micIcon" viewBox="0 0 24 24" width="22" height="22" style="transform: scaleX(-1);"><path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      <ng-template #micIcon>
+        <svg viewBox="0 0 24 24" width="22" height="22" class="mic-svg"><path fill="currentColor" d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>
+      </ng-template>
+    </button>
+  </footer>
+</main>
